@@ -27,14 +27,14 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-[#080808]/90 p-4 backdrop-blur-md sm:p-8"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-[#121110]/90 p-4 backdrop-blur-md sm:p-8"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-white/15 bg-[#111111] p-6 sm:p-10"
+        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-white/15 bg-[#1C1917] p-6 sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-6 flex items-start justify-between gap-4 border-b border-white/10 pb-5">
@@ -123,7 +123,7 @@ export default function ProjectModal({ project, onClose }) {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="border border-white/15 bg-[#080808] px-3 py-1 font-mono text-xs text-white/85"
+              className="border border-white/15 bg-[#121110] px-3 py-1 font-mono text-xs text-white/85"
             >
               {tech}
             </span>
@@ -137,7 +137,7 @@ export default function ProjectModal({ project, onClose }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-lime bg-lime px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#080808] transition-colors hover:bg-white hover:border-white"
+              className="inline-flex items-center gap-2 border border-lime bg-lime px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#121110] transition-colors hover:bg-white hover:border-white"
             >
               <Github className="h-4 w-4" />
               VIEW SOURCE ON GITHUB

@@ -8,7 +8,7 @@ All personal details, academic credentials, internships, club roles, projects, r
 
 - **Preloader & Coordinated Entrance**: Fast, non-blocking `00% -> 100%` preloader synced to font readiness with a GSAP curtain exit feeding directly into the Hero character reveal.
 - **Interactive 3D Experience (Three.js / R3F)**:
-  - **Hero Kinetic Core**: Procedural obsidian-and-titanium gyroscope with neon-lime neural shell reacting to mouse movement and scroll progress.
+  - **Hero Kinetic Core**: Procedural obsidian-and-titanium gyroscope with sunset-amber neural shell reacting to mouse movement and scroll progress.
 - **GSAP + SplitType + Lenis**: Character-by-character reveals, clip-path visual reveals, vertical animated timeline spine, magnetic interactive buttons, dual-track technology ticker, and Lenis scroll synced to `ScrollTrigger`.
 - **Custom Cursor & Accessibility**: Fine-pointer desktop dual-element cursor (`VIEW`, `EXPLORE`, `DRAG`), automatically disabled on touch screens and when `prefers-reduced-motion: reduce` is active.
 - **Centralized Content Config**: Update all profile metadata, `profileImage`, project screenshots, GitHub/demo links, skills, and achievements in `src/config/portfolioConfig.js`.

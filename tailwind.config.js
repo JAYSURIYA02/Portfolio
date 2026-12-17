@@ -4,14 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#080808',
-        charcoal: '#111111',
-        surface: '#161616',
+        white: '#FAF7F2',
+        obsidian: '#121110',
+        charcoal: '#1C1917',
+        surface: '#26221F',
         lime: {
-          DEFAULT: '#B8FF35',
-          dim: '#92CC26',
+          DEFAULT: '#F08A4B',
+          dim: '#D97336',
         },
-        muted: '#A0A0A0',
+        muted: '#A8A29E',
       },
       fontFamily: {
         display: ['Syne', 'Space Grotesk', 'sans-serif'],

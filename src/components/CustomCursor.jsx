@@ -80,7 +80,7 @@ export default function CustomCursor() {
         aria-hidden="true"
         className={`pointer-events-none fixed left-0 top-0 z-[89] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-[width,height,background-color,border-color,opacity] duration-200 opacity-0 ${
           cursorLabel
-            ? 'h-16 w-16 border-lime bg-lime text-[#080808]'
+            ? 'h-16 w-16 border-lime bg-lime text-[#121110]'
             : isHovered
             ? 'h-12 w-12 border-lime/80 bg-lime/10'
             : 'h-9 w-9 border-white/35 bg-transparent'

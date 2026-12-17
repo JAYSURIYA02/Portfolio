@@ -85,7 +85,7 @@ export default function Navbar() {
       <header
         className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
           scrolled
-            ? 'border-b border-white/10 bg-[#080808]/85 backdrop-blur-md'
+            ? 'border-b border-white/10 bg-[#121110]/85 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
@@ -157,7 +157,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           ref={drawerRef}
-          className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#080808] px-6 pb-8 pt-24 lg:hidden"
+          className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#121110] px-6 pb-8 pt-24 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {portfolioConfig.navigation.map((item, idx) => (

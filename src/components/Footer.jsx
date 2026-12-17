@@ -7,7 +7,7 @@ export default function Footer() {
   const { scrollTo } = useLenis();
 
   return (
-    <footer className="border-t border-white/10 bg-[#080808] py-10">
+    <footer className="border-t border-white/10 bg-[#121110] py-10">
       <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center md:px-12">
         <div className="space-y-1">
           <div className="font-display text-lg font-extrabold tracking-tight text-white">

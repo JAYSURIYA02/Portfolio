@@ -36,7 +36,7 @@ export default function Achievements() {
     <section
       id="achievements"
       ref={sectionRef}
-      className="relative border-b border-white/10 bg-[#111111] py-24 md:py-36"
+      className="relative border-b border-white/10 bg-[#1C1917] py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-6">
@@ -59,7 +59,7 @@ export default function Achievements() {
             <article
               key={item.index}
               ref={(el) => (cardRefs.current[idx] = el)}
-              className="group flex flex-col justify-between border border-white/15 bg-[#080808] p-7 transition-colors duration-300 hover:border-lime/55 sm:p-8"
+              className="group flex flex-col justify-between border border-white/15 bg-[#121110] p-7 transition-colors duration-300 hover:border-lime/55 sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">

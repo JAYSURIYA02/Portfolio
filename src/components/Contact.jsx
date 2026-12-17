@@ -100,7 +100,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative bg-[#080808] py-24 md:py-36">
+    <section id="contact" className="relative bg-[#121110] py-24 md:py-36">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <div className="mb-14 border-b border-white/10 pb-8">
           <p className="mb-3 font-mono text-xs tracking-[0.22em] text-lime">
@@ -120,7 +120,7 @@ export default function Contact() {
             <div className="space-y-4">
               <a
                 href={portfolioConfig.socials.email}
-                className="group flex items-center justify-between border border-white/15 bg-[#111111] p-5 transition-colors hover:border-lime"
+                className="group flex items-center justify-between border border-white/15 bg-[#1C1917] p-5 transition-colors hover:border-lime"
               >
                 <div className="flex items-center gap-4">
                   <Mail className="h-5 w-5 text-lime" />
@@ -138,7 +138,7 @@ export default function Contact() {
 
               <a
                 href={`tel:${portfolioConfig.personal.phone.replace(/\s+/g, '')}`}
-                className="group flex items-center justify-between border border-white/15 bg-[#111111] p-5 transition-colors hover:border-lime"
+                className="group flex items-center justify-between border border-white/15 bg-[#1C1917] p-5 transition-colors hover:border-lime"
               >
                 <div className="flex items-center gap-4">
                   <Phone className="h-5 w-5 text-lime" />
@@ -159,7 +159,7 @@ export default function Contact() {
                   href={portfolioConfig.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between border border-white/15 bg-[#111111] px-4 py-3.5 font-mono text-xs tracking-[0.14em] text-white transition-colors hover:border-lime hover:text-lime"
+                  className="flex items-center justify-between border border-white/15 bg-[#1C1917] px-4 py-3.5 font-mono text-xs tracking-[0.14em] text-white transition-colors hover:border-lime hover:text-lime"
                 >
                   <span className="flex items-center gap-2">
                     <Github className="h-4 w-4" />
@@ -172,7 +172,7 @@ export default function Contact() {
                   href={portfolioConfig.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between border border-white/15 bg-[#111111] px-4 py-3.5 font-mono text-xs tracking-[0.14em] text-white transition-colors hover:border-lime hover:text-lime"
+                  className="flex items-center justify-between border border-white/15 bg-[#1C1917] px-4 py-3.5 font-mono text-xs tracking-[0.14em] text-white transition-colors hover:border-lime hover:text-lime"
                 >
                   <span className="flex items-center gap-2">
                     <Linkedin className="h-4 w-4" />
@@ -185,7 +185,7 @@ export default function Contact() {
                   href={portfolioConfig.socials.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between border border-white/15 bg-[#111111] px-4 py-3.5 font-mono text-xs tracking-[0.14em] text-white transition-colors hover:border-lime hover:text-lime"
+                  className="flex items-center justify-between border border-white/15 bg-[#1C1917] px-4 py-3.5 font-mono text-xs tracking-[0.14em] text-white transition-colors hover:border-lime hover:text-lime"
                 >
                   <span className="flex items-center gap-2">
                     <LeetCodeIcon className="h-4 w-4" />
@@ -196,7 +196,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="border border-lime/30 bg-[#111111] p-6">
+            <div className="border border-lime/30 bg-[#1C1917] p-6">
               <div className="font-mono text-[11px] tracking-[0.2em] text-lime">
                 CURRICULUM VITAE &amp; RESUME
               </div>
@@ -208,7 +208,7 @@ export default function Contact() {
                   as="a"
                   href={portfolioConfig.personal.resumeUrl}
                   download="Jay_Suriya_R_Resume.pdf"
-                  className="w-full border border-lime bg-lime px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#080808] transition-colors hover:bg-white hover:border-white"
+                  className="w-full border border-lime bg-lime px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#121110] transition-colors hover:bg-white hover:border-white"
                 >
                   <Download className="h-4 w-4" />
                   DOWNLOAD RESUME (PDF)
@@ -218,7 +218,7 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="border border-white/15 bg-[#111111] p-6 sm:p-10 lg:col-span-7">
+          <div className="border border-white/15 bg-[#1C1917] p-6 sm:p-10 lg:col-span-7">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
               <span className="font-mono text-xs tracking-[0.18em] text-white">
                 DIRECT MESSAGE
@@ -243,7 +243,7 @@ export default function Contact() {
                     value={form.name}
                     onChange={onChange('name')}
                     placeholder="Your name"
-                    className="w-full border border-white/15 bg-[#080808] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-lime focus:outline-none"
+                    className="w-full border border-white/15 bg-[#121110] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-lime focus:outline-none"
                   />
                   {errors.name && (
                     <p className="mt-1.5 font-mono text-[11px] text-amber-400">
@@ -265,7 +265,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={onChange('email')}
                     placeholder="you@domain.com"
-                    className="w-full border border-white/15 bg-[#080808] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-lime focus:outline-none"
+                    className="w-full border border-white/15 bg-[#121110] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-lime focus:outline-none"
                   />
                   {errors.email && (
                     <p className="mt-1.5 font-mono text-[11px] text-amber-400">
@@ -288,7 +288,7 @@ export default function Contact() {
                   value={form.subject}
                   onChange={onChange('subject')}
                   placeholder="Internship, research, or project inquiry"
-                  className="w-full border border-white/15 bg-[#080808] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-lime focus:outline-none"
+                  className="w-full border border-white/15 bg-[#121110] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-lime focus:outline-none"
                 />
                 {errors.subject && (
                   <p className="mt-1.5 font-mono text-[11px] text-amber-400">
@@ -310,7 +310,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={onChange('message')}
                   placeholder="Tell me about the problem, timeline, or collaboration..."
-                  className="w-full resize-y border border-white/15 bg-[#080808] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-lime focus:outline-none"
+                  className="w-full resize-y border border-white/15 bg-[#121110] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-lime focus:outline-none"
                 />
                 {errors.message && (
                   <p className="mt-1.5 font-mono text-[11px] text-amber-400">
@@ -343,7 +343,7 @@ export default function Contact() {
                 as="button"
                 type="submit"
                 disabled={status.type === 'loading'}
-                className="w-full border border-lime bg-lime px-7 py-4 font-mono text-xs font-semibold tracking-[0.18em] text-[#080808] transition-colors hover:bg-white hover:border-white disabled:opacity-60 sm:w-auto"
+                className="w-full border border-lime bg-lime px-7 py-4 font-mono text-xs font-semibold tracking-[0.18em] text-[#121110] transition-colors hover:bg-white hover:border-white disabled:opacity-60 sm:w-auto"
               >
                 <Send className="h-4 w-4" />
                 {status.type === 'loading'

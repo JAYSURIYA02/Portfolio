@@ -52,7 +52,7 @@ export default function MagneticButton({
       href={href}
       onClick={onClick}
       data-cursor={cursorLabel}
-      className={`group relative inline-flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] ${className}`}
+      className={`group relative inline-flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-[#121110] ${className}`}
       {...props}
     >
       {children}

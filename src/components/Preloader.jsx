@@ -106,7 +106,7 @@ export default function Preloader({ onComplete }) {
     <div
       ref={overlayRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#080808] px-6 py-8 md:px-12 md:py-10"
+      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#121110] px-6 py-8 md:px-12 md:py-10"
     >
       <div className="flex items-center justify-between font-mono text-xs tracking-[0.22em] text-muted">
         <span>{portfolioConfig.personal.fullName} // SYSTEM INIT</span>

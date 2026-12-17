@@ -72,7 +72,7 @@ export default function Projects() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative border-b border-white/10 bg-[#080808] py-24 md:py-36"
+      className="relative border-b border-white/10 bg-[#121110] py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-6">
@@ -100,7 +100,7 @@ export default function Projects() {
                 }}
                 className={`border px-4 py-2 font-mono text-xs tracking-[0.14em] transition-colors ${
                   filter === tab.key
-                    ? 'border-lime bg-lime text-[#080808] font-semibold'
+                    ? 'border-lime bg-lime text-[#121110] font-semibold'
                     : 'border-white/15 bg-transparent text-white/75 hover:border-lime hover:text-lime'
                 }`}
               >
@@ -133,7 +133,7 @@ export default function Projects() {
                     }
                   }}
                   data-cursor="VIEW"
-                  className={`project-visual-frame relative aspect-[16/10] w-full cursor-pointer overflow-hidden border border-white/15 bg-[#111111] transition-colors duration-300 group-hover:border-lime/50 lg:col-span-7 ${
+                  className={`project-visual-frame relative aspect-[16/10] w-full cursor-pointer overflow-hidden border border-white/15 bg-[#1C1917] transition-colors duration-300 group-hover:border-lime/50 lg:col-span-7 ${
                     isReversed ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
@@ -180,7 +180,7 @@ export default function Projects() {
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="border border-white/12 bg-[#111111] px-3 py-1 font-mono text-[11px] text-white/80"
+                        className="border border-white/12 bg-[#1C1917] px-3 py-1 font-mono text-[11px] text-white/80"
                       >
                         {tech}
                       </span>
@@ -194,7 +194,7 @@ export default function Projects() {
                       type="button"
                       cursorLabel="VIEW"
                       onClick={() => setSelectedProject(project)}
-                      className="border border-lime bg-lime px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#080808] transition-colors hover:bg-white hover:border-white"
+                      className="border border-lime bg-lime px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#121110] transition-colors hover:bg-white hover:border-white"
                     >
                       <Layers className="h-3.5 w-3.5" />
                       CASE STUDY

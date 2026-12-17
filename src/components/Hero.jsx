@@ -102,7 +102,7 @@ export default function Hero({ preloaderDone }) {
       <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-6 py-12 md:px-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
         {/* Editorial Left Column */}
         <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-7">
-          <div className="mb-6 inline-flex items-center gap-3 border border-white/15 bg-[#111111]/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.2em] text-white/80">
+          <div className="mb-6 inline-flex items-center gap-3 border border-white/15 bg-[#1C1917]/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.2em] text-white/80">
             <span className="h-2 w-2 rounded-full bg-lime" />
             <span>{portfolioConfig.personal.location.toUpperCase()}</span>
           </div>
@@ -140,7 +140,7 @@ export default function Hero({ preloaderDone }) {
                 e.preventDefault();
                 scrollTo('#work');
               }}
-              className="border border-lime bg-lime px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#080808] transition-colors hover:bg-white hover:border-white"
+              className="border border-lime bg-lime px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#121110] transition-colors hover:bg-white hover:border-white"
             >
               EXPLORE WORK
               <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -206,10 +206,10 @@ export default function Hero({ preloaderDone }) {
           <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b-2 border-l-2 border-lime" />
           <span className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b-2 border-r-2 border-lime" />
 
-          <div className="pointer-events-none absolute left-7 top-7 z-10 bg-[#080808]/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-white/65">
+          <div className="pointer-events-none absolute left-7 top-7 z-10 bg-[#121110]/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-white/65">
             PORTRAIT CORE // MOVE &amp; CLICK TO PULSE
           </div>
-          <div className="pointer-events-none absolute bottom-7 right-7 z-10 bg-[#080808]/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-lime">
+          <div className="pointer-events-none absolute bottom-7 right-7 z-10 bg-[#121110]/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-lime">
             {portfolioConfig.personal.fullName}
           </div>
           <Suspense

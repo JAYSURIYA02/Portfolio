@@ -37,7 +37,7 @@ export default function Education() {
     <section
       id="education"
       ref={sectionRef}
-      className="relative border-b border-white/10 bg-[#080808] py-24 md:py-36"
+      className="relative border-b border-white/10 bg-[#121110] py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-6">
@@ -60,7 +60,7 @@ export default function Education() {
             <article
               key={edu.index}
               ref={(el) => (cardRefs.current[idx] = el)}
-              className="group flex flex-col justify-between border border-white/15 bg-[#111111] p-7 transition-colors duration-300 hover:border-lime/50 sm:p-10"
+              className="group flex flex-col justify-between border border-white/15 bg-[#1C1917] p-7 transition-colors duration-300 hover:border-lime/50 sm:p-10"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
@@ -68,7 +68,7 @@ export default function Education() {
                     <span className="font-mono text-xs tracking-[0.2em] text-lime">
                       {edu.index} //
                     </span>
-                    <span className="border border-white/15 bg-[#080808] px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-white/80">
+                    <span className="border border-white/15 bg-[#121110] px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-white/80">
                       {edu.level}
                     </span>
                   </div>
@@ -78,7 +78,7 @@ export default function Education() {
                 </div>
 
                 <div className="mt-6 flex items-start gap-4">
-                  <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center border border-lime/35 bg-[#080808] text-lime">
+                  <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center border border-lime/35 bg-[#121110] text-lime">
                     <GraduationCap className="h-5 w-5" />
                   </div>
                   <div>
@@ -111,7 +111,7 @@ export default function Education() {
         </div>
 
         {/* Expandable Relevant Coursework Strip */}
-        <div className="mt-10 border border-white/15 bg-[#111111]">
+        <div className="mt-10 border border-white/15 bg-[#1C1917]">
           <button
             type="button"
             onClick={() => setCourseworkOpen((prev) => !prev)}
@@ -139,7 +139,7 @@ export default function Education() {
                 {portfolioConfig.education.coursework.map((course) => (
                   <span
                     key={course}
-                    className="border border-white/15 bg-[#080808] px-3.5 py-1.5 font-mono text-xs text-white/85"
+                    className="border border-white/15 bg-[#121110] px-3.5 py-1.5 font-mono text-xs text-white/85"
                   >
                     {course}
                   </span>

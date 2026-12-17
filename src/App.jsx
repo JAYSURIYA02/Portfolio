@@ -43,7 +43,7 @@ export default function App() {
         <CustomCursor />
         <Navbar />
 
-        <main className="relative bg-[#080808]">
+        <main className="relative bg-[#121110]">
           <Hero preloaderDone={preloaderDone} />
           <About />
           <Skills />

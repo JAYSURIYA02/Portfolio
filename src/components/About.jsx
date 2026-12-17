@@ -78,7 +78,7 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative border-b border-white/10 bg-[#080808] py-24 md:py-36"
+      className="relative border-b border-white/10 bg-[#121110] py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <div className="mb-12 flex items-center justify-between border-b border-white/10 pb-5 font-mono text-xs tracking-[0.22em] text-muted">
@@ -119,7 +119,7 @@ export default function About() {
                 {portfolioConfig.about.researchInterests.map((interest) => (
                   <span
                     key={interest}
-                    className="border border-white/15 bg-[#111111] px-3.5 py-1.5 font-mono text-xs text-white/85 transition-colors hover:border-lime hover:text-lime"
+                    className="border border-white/15 bg-[#1C1917] px-3.5 py-1.5 font-mono text-xs text-white/85 transition-colors hover:border-lime hover:text-lime"
                   >
                     {interest}
                   </span>
@@ -132,25 +132,25 @@ export default function About() {
           <div className="lg:col-span-5">
             <div
               ref={frameRef}
-              className="relative overflow-hidden border border-white/15 bg-[#111111] p-6 sm:p-8"
+              className="relative overflow-hidden border border-white/15 bg-[#1C1917] p-6 sm:p-8"
             >
               {(portfolioConfig.personal.aboutImage || portfolioConfig.personal.profileImage) ? (
-                <div className="group relative aspect-[4/5] w-full overflow-hidden border border-white/10 bg-[#0A0A0A]">
+                <div className="group relative aspect-[4/5] w-full overflow-hidden border border-white/10 bg-[#171412]">
                   <img
                     src={portfolioConfig.personal.aboutImage || portfolioConfig.personal.profileImage}
                     alt={portfolioConfig.personal.fullName}
                     className="h-full w-full object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/85 via-transparent to-[#080808]/20" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121110]/85 via-transparent to-[#121110]/20" />
                   <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[11px] tracking-[0.18em]">
                     <span className="text-white">{portfolioConfig.personal.fullName}</span>
-                    <span className="border border-lime/40 bg-[#080808]/80 px-2 py-0.5 text-lime">
+                    <span className="border border-lime/40 bg-[#121110]/80 px-2 py-0.5 text-lime">
                       IIIT SRI CITY
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="tech-grid-bg relative flex aspect-[4/5] w-full flex-col justify-between border border-white/10 bg-[#0A0A0A] p-6">
+                <div className="tech-grid-bg relative flex aspect-[4/5] w-full flex-col justify-between border border-white/10 bg-[#171412] p-6">
                   <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-muted">
                     <span>ID // S2024</span>
                     <span className="text-lime">ACTIVE</span>

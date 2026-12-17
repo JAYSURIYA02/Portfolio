@@ -54,7 +54,7 @@ export default function Experience() {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative border-b border-white/10 bg-[#111111] py-24 md:py-36"
+      className="relative border-b border-white/10 bg-[#1C1917] py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-6">
@@ -88,11 +88,11 @@ export default function Experience() {
               <article
                 key={item.title}
                 ref={(el) => (itemRefs.current[idx] = el)}
-                className="group relative border border-white/12 bg-[#080808] p-6 transition-colors duration-300 hover:border-lime/45 sm:p-8"
+                className="group relative border border-white/12 bg-[#121110] p-6 transition-colors duration-300 hover:border-lime/45 sm:p-8"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[25px] top-8 h-3 w-3 border-2 border-[#080808] bg-lime sm:-left-[41px]"
+                  className="absolute -left-[25px] top-8 h-3 w-3 border-2 border-[#121110] bg-lime sm:-left-[41px]"
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -144,7 +144,7 @@ export default function Experience() {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 border border-white/15 bg-[#111111] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-lime transition-colors hover:border-lime hover:bg-lime hover:text-[#080808]"
+                        className="inline-flex items-center gap-1.5 border border-white/15 bg-[#1C1917] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-lime transition-colors hover:border-lime hover:bg-lime hover:text-[#121110]"
                       >
                         <span>{link.label.replace(' ↗', '')}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />

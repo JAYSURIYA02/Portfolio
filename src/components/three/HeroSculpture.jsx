@@ -62,15 +62,15 @@ function PortraitMedallion({ imageUrl, isHovered }) {
       {/* Solid Dark Titanium Backing Plate */}
       <mesh position={[0, 0, -0.015]} rotation={[0, Math.PI, 0]}>
         <circleGeometry args={[1.04, 64]} />
-        <meshStandardMaterial color="#101010" metalness={0.92} roughness={0.2} />
+        <meshStandardMaterial color="#1A1715" metalness={0.92} roughness={0.2} />
       </mesh>
 
       {/* Precision Bezel Framing the Portrait */}
       <mesh position={[0, 0, 0.01]}>
         <torusGeometry args={[1.04, 0.028, 16, 72]} />
         <meshStandardMaterial
-          color={isHovered ? '#B8FF35' : '#d4d4d4'}
-          emissive={isHovered ? '#B8FF35' : '#000000'}
+          color={isHovered ? '#F08A4B' : '#D6CFC7'}
+          emissive={isHovered ? '#F08A4B' : '#000000'}
           emissiveIntensity={isHovered ? 0.55 : 0}
           metalness={0.9}
           roughness={0.18}
@@ -81,7 +81,7 @@ function PortraitMedallion({ imageUrl, isHovered }) {
       <mesh position={[0, 0, 0.03]}>
         <ringGeometry args={[0.97, 0.99, 64]} />
         <meshBasicMaterial
-          color="#B8FF35"
+          color="#F08A4B"
           transparent
           opacity={isHovered ? 0.85 : 0.45}
         />
@@ -218,14 +218,14 @@ function KineticCore({
         ) : (
           <mesh>
             <icosahedronGeometry args={[1.02, 1]} />
-            <meshStandardMaterial color="#161616" metalness={0.92} roughness={0.18} />
+            <meshStandardMaterial color="#26221F" metalness={0.92} roughness={0.18} />
           </mesh>
         )}
 
         {/* Click Shockwave Ring */}
         <mesh ref={shockwaveRef} visible={false} position={[0, 0, 0.04]}>
           <ringGeometry args={[1.04, 1.09, 64]} />
-          <meshBasicMaterial color="#B8FF35" transparent opacity={0} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#F08A4B" transparent opacity={0} side={THREE.DoubleSide} />
         </mesh>
       </group>
 
@@ -234,7 +234,7 @@ function KineticCore({
         <mesh ref={wireRef}>
           <icosahedronGeometry args={[1.46, 1]} />
           <meshBasicMaterial
-            color="#B8FF35"
+            color="#F08A4B"
             wireframe
             transparent
             opacity={isHovered ? 0.52 : 0.3}
@@ -244,15 +244,15 @@ function KineticCore({
         {/* Precision Titanium Outer Gimbal Ring */}
         <mesh ref={outerRingRef}>
           <torusGeometry args={[1.86, 0.024, 16, isMobile ? 56 : 96]} />
-          <meshStandardMaterial color="#e5e5e5" metalness={0.95} roughness={0.15} />
+          <meshStandardMaterial color="#C8C1B8" metalness={0.95} roughness={0.15} />
         </mesh>
 
         {/* Neon Lime Accent Inner Gimbal */}
         <mesh ref={innerRingRef}>
           <torusGeometry args={[1.62, 0.018, 12, isMobile ? 48 : 84]} />
           <meshStandardMaterial
-            color="#B8FF35"
-            emissive="#B8FF35"
+            color="#F08A4B"
+            emissive="#F08A4B"
             emissiveIntensity={isHovered ? 1.45 : 0.85}
             metalness={0.6}
             roughness={0.2}
@@ -264,8 +264,8 @@ function KineticCore({
           <mesh key={idx} position={pos}>
             <sphereGeometry args={[idx % 3 === 0 ? 0.052 : 0.03, 12, 12]} />
             <meshStandardMaterial
-              color={idx % 3 === 0 ? '#B8FF35' : '#ffffff'}
-              emissive={idx % 3 === 0 ? '#B8FF35' : '#000000'}
+              color={idx % 3 === 0 ? '#F08A4B' : '#FAF7F2'}
+              emissive={idx % 3 === 0 ? '#F08A4B' : '#000000'}
               emissiveIntensity={idx % 3 === 0 ? (isHovered ? 1.6 : 1.1) : 0}
               metalness={0.7}
               roughness={0.2}
@@ -288,7 +288,7 @@ function KineticCore({
 function HeroFallbackVisual({ imageUrl }) {
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <div className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-2 border-lime/60 bg-[#111111]">
+      <div className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-2 border-lime/60 bg-[#1C1917]">
         {imageUrl ? (
           <img
             src={imageUrl}
@@ -376,13 +376,13 @@ export default function HeroSculpture({ onInteract }) {
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         >
           <ambientLight intensity={0.5} />
-          <directionalLight position={[4, 5, 5]} intensity={2.2} color="#ffffff" />
+          <directionalLight position={[4, 5, 5]} intensity={2.2} color="#FAF7F2" />
           <pointLight
             position={[-4, -3, 3]}
             intensity={isHovered ? 4.2 : 3.0}
-            color="#B8FF35"
+            color="#F08A4B"
           />
-          <pointLight position={[3, -4, -3]} intensity={1.4} color="#64748b" />
+          <pointLight position={[3, -4, -3]} intensity={1.4} color="#78716C" />
 
           <Suspense fallback={null}>
             <KineticCore
@@ -400,7 +400,7 @@ export default function HeroSculpture({ onInteract }) {
                 scale={5.2}
                 size={1.5}
                 speed={isHovered ? 0.6 : 0.3}
-                color="#B8FF35"
+                color="#F08A4B"
                 opacity={0.42}
               />
             )}

@@ -40,7 +40,7 @@ export default function Skills() {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-white/10 bg-[#111111] py-24 md:py-32"
+      className="relative overflow-hidden border-b border-white/10 bg-[#1C1917] py-24 md:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-6">
@@ -59,7 +59,7 @@ export default function Skills() {
       </div>
 
       {/* Dual-Track Interactive Technology Ticker */}
-      <div className="ticker-wrapper mb-16 border-y border-white/10 bg-[#080808] py-5">
+      <div className="ticker-wrapper mb-16 border-y border-white/10 bg-[#121110] py-5">
         <div className="ticker-track">
           {[...tickerItems, ...tickerItems].map((item, idx) => (
             <div key={`t1-${idx}`} className="flex items-center">
@@ -131,8 +131,8 @@ export default function Skills() {
                       key={skill}
                       className={`border px-3.5 py-1.5 font-mono text-xs transition-all duration-200 ${
                         isActive
-                          ? 'border-lime/35 bg-[#080808] text-white'
-                          : 'border-white/12 bg-[#0A0A0A] text-white/75 group-hover:border-white/25'
+                          ? 'border-lime/35 bg-[#121110] text-white'
+                          : 'border-white/12 bg-[#171412] text-white/75 group-hover:border-white/25'
                       }`}
                     >
                       {skill}
