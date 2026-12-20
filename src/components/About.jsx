@@ -81,7 +81,7 @@ export default function About() {
       className="relative border-b border-white/10 bg-[#121110] py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-        <div className="mb-12 flex items-center justify-between border-b border-white/10 pb-5 font-mono text-xs tracking-[0.22em] text-muted">
+        <div className="mb-12 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5 font-mono text-xs tracking-[0.22em] text-muted">
           <span>02 // PROFILE OVERVIEW</span>
           <span className="text-lime">{portfolioConfig.personal.degree.toUpperCase()}</span>
         </div>
@@ -92,7 +92,7 @@ export default function About() {
             <div className="overflow-hidden">
               <h2
                 ref={headingRef}
-                className="font-display text-[clamp(2.5rem,6vw,5.2rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-white"
+                className="font-display text-[clamp(2rem,6vw,5.2rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-white"
               >
                 {portfolioConfig.about.heading}
               </h2>

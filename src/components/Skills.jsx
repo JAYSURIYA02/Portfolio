@@ -48,12 +48,12 @@ export default function Skills() {
             <p className="mb-3 font-mono text-xs tracking-[0.22em] text-lime">
               03 // TECHNICAL CAPABILITIES
             </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
+            <h2 className="font-display text-[clamp(1.45rem,7.3vw,2.2rem)] sm:text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
               STACK &amp; DOMAINS.
             </h2>
           </div>
           <p className="max-w-md font-mono text-xs leading-relaxed tracking-wider text-muted">
-            VERIFIED TECHNICAL EXPERTISE ACROSS DATA ANALYTICS, COMPUTER VISION, DEEP LEARNING, AND FULL-STACK ENGINEERING.
+            COMPUTER VISION, LANGUAGE MODELS, DATA ANALYSIS AND FULL-STACK DEVELOPMENT.
           </p>
         </div>
       </div>

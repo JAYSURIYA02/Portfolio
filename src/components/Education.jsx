@@ -45,7 +45,7 @@ export default function Education() {
             <p className="mb-3 font-mono text-xs tracking-[0.22em] text-lime">
               06 // ACADEMIC FOUNDATION
             </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
+            <h2 className="font-display text-[clamp(1.45rem,7.3vw,2.2rem)] sm:text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
               EDUCATION.
             </h2>
           </div>

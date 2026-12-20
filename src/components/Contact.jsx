@@ -154,7 +154,7 @@ export default function Contact() {
                 <ArrowUpRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime" />
               </a>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                 <a
                   href={portfolioConfig.socials.github}
                   target="_blank"
@@ -196,23 +196,31 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="border border-lime/30 bg-[#1C1917] p-6">
-              <div className="font-mono text-[11px] tracking-[0.2em] text-lime">
-                CURRICULUM VITAE &amp; RESUME
-              </div>
+            <div id="resumes" className="scroll-mt-24 border border-lime/30 bg-[#1C1917] p-5 sm:p-6">
+              <h3 className="font-display text-2xl font-bold">Resumes &amp; CVs</h3>
               <p className="mt-2 text-sm text-white/75">
-                Download the latest 1-page technical resume in PDF format.
+                Download a one-page resume or a two-page CV in PDF format.
               </p>
-              <div className="mt-5">
-                <MagneticButton
-                  as="a"
-                  href={portfolioConfig.personal.resumeUrl}
-                  download="Jay_Suriya_R_Resume.pdf"
-                  className="w-full border border-lime bg-lime px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#121110] transition-colors hover:bg-white hover:border-white"
-                >
-                  <Download className="h-4 w-4" />
-                  DOWNLOAD RESUME (PDF)
-                </MagneticButton>
+              <div className="mt-5 divide-y divide-white/10 border-t border-white/10">
+                {portfolioConfig.documents.map(({ track, resume, cv }) => (
+                  <div key={track} className="flex flex-col items-start gap-3 py-4 last:pb-0 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-start xl:flex-row xl:items-center">
+                    <span className="text-sm font-medium">{track}</span>
+                    <div className="flex gap-2">
+                      {[['Resume', resume], ['CV', cv]].map(([label, url]) => (
+                        <a
+                          key={url}
+                          href={url}
+                          download={`Jay_Suriya_R_${track.replace(' & ', '_').replaceAll(' ', '_')}_${label}.pdf`}
+                          aria-label={`Download ${track} ${label} (PDF)`}
+                          className="inline-flex items-center gap-2 border border-white/20 px-3 py-2.5 font-mono text-xs text-lime transition-colors hover:border-lime hover:bg-lime hover:text-obsidian"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          {label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

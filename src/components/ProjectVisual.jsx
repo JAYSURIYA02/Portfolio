@@ -1,3 +1,5 @@
+import { Activity, ChartNoAxesCombined } from 'lucide-react';
+
 /**
  * ProjectVisual renders authentic project output screenshots where available,
  * or original dark-mode architectural / telemetry diagrams tailored to each system.
@@ -65,77 +67,83 @@ export default function ProjectVisual({ project }) {
     );
   }
 
-  if (project.visualType === 'anomaly') {
+  if (project.visualType === 'questions' || project.visualType === 'anomaly') {
+    const questions = project.visualType === 'questions';
+    const rows = questions
+      ? [['Reference answers', 76], ['Extracted answers', 68]]
+      : [['99th percentile', 0.229], ['90th percentile', 0.364]];
+
     return (
-      <div className="tech-grid-bg relative flex h-full w-full flex-col justify-between bg-[#171412] p-6 sm:p-8">
-        <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-muted">
-          <span>CONV AUTOENCODER // MVTEC AD</span>
-          <span className="text-lime">256×256 RECONSTRUCTION</span>
+      <div className="tech-grid-bg flex h-full flex-col justify-between gap-8 bg-[#171412] p-5 sm:p-8">
+        <div className="font-mono text-[11px] tracking-[0.18em] text-lime">
+          {questions ? 'NCERT // 50 HINDI PASSAGES' : 'MVTEC AD // 15 CATEGORIES'}
         </div>
-
-        <div className="my-auto py-4">
-          <svg
-            viewBox="0 0 420 170"
-            className="w-full overflow-visible"
-            role="img"
-            aria-label="Validation reconstruction error distribution with verified anomaly thresholds"
-          >
-            {/* Grid baseline */}
-            <line x1="20" y1="140" x2="400" y2="140" stroke="rgba(250,247,242,0.2)" />
-            {/* Histogram bars mirroring Threshold.png validation error profile */}
-            {[
-              { x: 35, h: 25 },
-              { x: 60, h: 98 },
-              { x: 76, h: 52 },
-              { x: 92, h: 98 },
-              { x: 108, h: 98 },
-              { x: 124, h: 52 },
-              { x: 140, h: 98 },
-              { x: 156, h: 52 },
-              { x: 172, h: 98 },
-              { x: 188, h: 25 },
-              { x: 204, h: 25 },
-              { x: 220, h: 52 },
-              { x: 236, h: 25 },
-              { x: 268, h: 25 },
-              { x: 288, h: 74 },
-              { x: 312, h: 74 },
-              { x: 328, h: 25 },
-              { x: 358, h: 25 },
-              { x: 382, h: 25 },
-            ].map((bar, i) => (
-              <rect
-                key={i}
-                x={bar.x}
-                y={140 - bar.h}
-                width="13"
-                height={bar.h}
-                fill="rgba(250,247,242,0.22)"
-                stroke="rgba(250,247,242,0.35)"
-                strokeWidth="0.5"
-              />
-            ))}
-            {/* Mean + 2σ = 0.002792 */}
-            <line x1="336" y1="18" x2="336" y2="140" stroke="#D6CFC7" strokeDasharray="4 4" strokeWidth="1.5" />
-            <text x="336" y="12" fill="#D6CFC7" fontSize="9" fontFamily="monospace" textAnchor="middle">
-              μ+2σ 0.00279
-            </text>
-            {/* 99th Percentile = 0.002958 */}
-            <line x1="370" y1="28" x2="370" y2="140" stroke="#F08A4B" strokeDasharray="4 4" strokeWidth="1.8" />
-            <text x="370" y="24" fill="#F08A4B" fontSize="9" fontFamily="monospace" textAnchor="middle">
-              99% 0.00296
-            </text>
-            {/* Mean + 3σ = 0.003112 */}
-            <line x1="402" y1="18" x2="402" y2="140" stroke="#FAF7F2" strokeDasharray="4 4" strokeWidth="1.5" />
-            <text x="402" y="12" fill="#FAF7F2" fontSize="9" fontFamily="monospace" textAnchor="end">
-              μ+3σ 0.00311
-            </text>
-          </svg>
+        <div>
+          <div className="font-display text-xl font-bold sm:text-3xl">
+            {questions ? 'Valid questions' : 'Mean F1 by threshold'}
+          </div>
+          {rows.map(([label, value], i) => (
+            <div key={label} className="mt-5">
+              <div className="mb-2 flex justify-between font-mono text-xs sm:text-sm">
+                <span>{label}</span>
+                <span>{value}{questions && '%'}</span>
+              </div>
+              <div className="h-3 bg-white/10 sm:h-5">
+                <div
+                  className={i === 0 ? 'h-full bg-white/60' : 'h-full bg-lime'}
+                  style={{ width: `${questions ? value : value * 100}%` }}
+                />
+              </div>
+            </div>
+          ))}
         </div>
+        <div className="border-t border-white/10 pt-3 font-mono text-xs text-muted">
+          {questions ? 'Automated evaluation of generated questions' : 'Cutoffs based on validation reconstruction errors'}
+        </div>
+      </div>
+    );
+  }
 
-        <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-white/60">
-          <span>PIXEL SEGMENTATION · MSE LOSS</span>
-          <span className="text-lime">ONGOING FACULTY RESEARCH</span>
+  if (project.visualType === 'revision') {
+    return (
+      <div className="tech-grid-bg flex h-full flex-col justify-between gap-8 bg-[#171412] p-5 sm:p-8">
+        <div className="font-mono text-[11px] tracking-[0.18em] text-lime">REVISION SCHEDULE</div>
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          {[1, 3, 7].map((days) => (
+            <div key={days} className="border border-white/15 bg-charcoal py-6 text-center">
+              <div className="font-display text-3xl font-extrabold text-lime sm:text-6xl">{days}</div>
+              <div className="mt-3 font-mono text-xs text-muted">{days === 1 ? 'DAY' : 'DAYS'}</div>
+            </div>
+          ))}
+        </div>
+        <div className="flex justify-between gap-3 border-t border-white/10 pt-3 font-mono text-xs text-muted">
+          <span>Lower confidence</span>
+          <span className="text-lime">→</span>
+          <span>Higher confidence</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.visualType === 'analytics' || project.visualType === 'monitor') {
+    const analytics = project.visualType === 'analytics';
+    const rows = analytics
+      ? [['Language share', '% of code bytes'], ['Top repositories', 'Ranked by stars'], ['New repositories', 'Grouped by year']]
+      : [['Website checks', 'Every 60 seconds'], ['Outage & recovery', 'Telegram alerts'], ['SSL expiration', '7-day warning']];
+
+    return (
+      <div className="tech-grid-bg flex h-full flex-col justify-center gap-6 bg-[#171412] p-5 sm:p-8">
+        <div className="flex items-center gap-3 font-mono text-xs tracking-widest text-lime">
+          {analytics ? <ChartNoAxesCombined /> : <Activity />}
+          {analytics ? 'GITHUB REPOSITORY ANALYSIS' : 'CLOUDPULSE MONITORING'}
+        </div>
+        <div className="divide-y divide-white/15 border-y border-white/15">
+          {rows.map(([name, detail]) => (
+            <div key={name} className="flex items-center justify-between gap-4 py-4 sm:py-6">
+              <span className="font-display text-sm font-bold sm:text-xl">{name}</span>
+              <span className="text-right font-mono text-xs text-muted sm:text-sm">{detail}</span>
+            </div>
+          ))}
         </div>
       </div>
     );
@@ -200,7 +208,7 @@ export default function ProjectVisual({ project }) {
 
         <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-white/60">
           <span>PANDAS · NORMALIZATION · TRAVERSAL</span>
-          <span className="text-lime">UG-2 BATCH 2028</span>
+          <span className="text-lime">CLASS OF 2028</span>
         </div>
       </div>
     );
@@ -217,7 +225,7 @@ export default function ProjectVisual({ project }) {
       <div className="my-auto grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="border border-white/15 bg-[#1C1917] p-4 transition-colors group-hover:border-lime/40">
           <div className="font-mono text-[11px] tracking-widest text-lime">01 // FACE TO PLACE</div>
-          <div className="mt-2 font-display text-lg font-bold text-white">Biometric + QR Lock</div>
+          <div className="mt-2 font-display text-lg font-bold text-white">Face or QR scan</div>
           <p className="mt-2 text-xs leading-relaxed text-white/70">
             Real-time facial recognition via DeepFace paired with Pyzbar QR decoding and CSV attendance verification.
           </p>

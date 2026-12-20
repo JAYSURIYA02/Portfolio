@@ -99,10 +99,10 @@ export default function Hero({ preloaderDone }) {
         className="pointer-events-none absolute right-[-10%] top-[12%] h-[520px] w-[520px] rounded-full bg-lime/10 blur-[140px]"
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-6 py-12 md:px-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-5 px-6 pt-5 pb-20 sm:gap-10 sm:py-12 md:px-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
         {/* Editorial Left Column */}
         <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-7">
-          <div className="mb-6 inline-flex items-center gap-3 border border-white/15 bg-[#1C1917]/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.2em] text-white/80">
+          <div className="mb-4 inline-flex sm:mb-6 items-center gap-3 border border-white/15 bg-[#1C1917]/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.2em] text-white/80">
             <span className="h-2 w-2 rounded-full bg-lime" />
             <span>{portfolioConfig.personal.location.toUpperCase()}</span>
           </div>
@@ -110,16 +110,16 @@ export default function Hero({ preloaderDone }) {
           <div className="overflow-hidden">
             <h1
               ref={headingRef}
-              className="font-display text-[clamp(2.8rem,8.2vw,7.6rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-white"
+              className="font-display text-[min(11vw,6rem)] lg:text-[min(6.6vw,6rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-white"
             >
               {portfolioConfig.personal.firstName}{' '}
-              <span className="text-lime">{portfolioConfig.personal.lastName}</span>
+              <span className="block whitespace-nowrap text-lime">{portfolioConfig.personal.lastName}</span>
             </h1>
           </div>
 
           <p
             ref={roleRef}
-            className="mt-6 font-mono text-xs tracking-[0.22em] text-lime sm:text-sm"
+            className="mt-6 font-mono text-xs tracking-[0.16em] [text-wrap:balance] text-lime sm:text-sm"
           >
             {portfolioConfig.personal.heroRole}
           </p>
@@ -131,7 +131,7 @@ export default function Hero({ preloaderDone }) {
             {portfolioConfig.personal.heroStatement}
           </p>
 
-          <div ref={ctaRef} className="mt-10 flex flex-wrap items-center gap-4">
+          <div ref={ctaRef} className="mt-7 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
             <MagneticButton
               as="a"
               href="#work"
@@ -140,7 +140,7 @@ export default function Hero({ preloaderDone }) {
                 e.preventDefault();
                 scrollTo('#work');
               }}
-              className="border border-lime bg-lime px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#121110] transition-colors hover:bg-white hover:border-white"
+              className="border border-lime bg-lime px-3 py-3.5 font-mono text-[11px] font-semibold tracking-widest sm:px-7 sm:text-xs sm:tracking-[0.18em] text-[#121110] transition-colors hover:bg-white hover:border-white"
             >
               EXPLORE WORK
               <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -153,7 +153,7 @@ export default function Hero({ preloaderDone }) {
                 e.preventDefault();
                 scrollTo('#contact');
               }}
-              className="border border-white/20 bg-transparent px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-white transition-colors hover:border-lime hover:text-lime"
+              className="border border-white/20 bg-transparent px-3 py-3.5 font-mono text-[11px] font-semibold tracking-widest sm:px-7 sm:text-xs sm:tracking-[0.18em] text-white transition-colors hover:border-lime hover:text-lime"
             >
               LET&apos;S CONNECT
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -197,7 +197,7 @@ export default function Hero({ preloaderDone }) {
         {/* 3D Interactive Core Right Column */}
         <div
           ref={visualWrapRef}
-          className="order-1 relative h-[340px] w-full sm:h-[420px] lg:order-2 lg:col-span-5 lg:h-[580px]"
+          className="order-1 relative h-[300px] w-full sm:h-[420px] lg:order-2 lg:col-span-5 lg:h-[580px]"
         >
           <div className="pointer-events-none absolute inset-4 border border-white/10" />
           {/* Precision corner ticks */}
@@ -207,7 +207,7 @@ export default function Hero({ preloaderDone }) {
           <span className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b-2 border-r-2 border-lime" />
 
           <div className="pointer-events-none absolute left-7 top-7 z-10 bg-[#121110]/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-white/65">
-            PORTRAIT CORE // MOVE &amp; CLICK TO PULSE
+            <span className="hidden sm:inline">PORTRAIT CORE // </span>MOVE &amp; CLICK TO PULSE
           </div>
           <div className="pointer-events-none absolute bottom-7 right-7 z-10 bg-[#121110]/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-lime">
             {portfolioConfig.personal.fullName}

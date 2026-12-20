@@ -136,7 +136,7 @@ export default function Preloader({ onComplete }) {
       </div>
 
       <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-white/40">
-        <span>AI / ML · COMPUTER VISION · FULL-STACK</span>
+        <span>AI / ML · DATA SCIENCE · FULL-STACK</span>
         <span>2026</span>
       </div>
     </div>

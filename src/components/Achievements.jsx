@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Award } from 'lucide-react';
+import { ArrowUpRight, Award } from 'lucide-react';
 import { gsap, isReducedMotion } from '../utils/animations';
 import { portfolioConfig } from '../config/portfolioConfig';
 
@@ -42,19 +42,21 @@ export default function Achievements() {
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-6">
           <div>
             <p className="mb-3 font-mono text-xs tracking-[0.22em] text-lime">
-              07 // COMPETITIONS &amp; RECOGNITION
+              07 // AWARDS &amp; CERTIFICATES
             </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
+            <h2 className="font-display text-[clamp(1.2rem,6vw,4.2rem)] sm:text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
               ACHIEVEMENTS.
             </h2>
           </div>
-          <p className="max-w-md font-mono text-xs leading-relaxed tracking-wider text-muted">
-            HACKATHON HONORS AND COMPETITIVE MACHINE LEARNING LEADERBOARD RESULTS.
-          </p>
+          <a
+            href="#certificates"
+            className="border border-white/20 px-4 py-3 font-mono text-xs tracking-widest text-lime hover:border-lime"
+          >
+            VIEW CERTIFICATES ({portfolioConfig.certificates.length}) ↓
+          </a>
         </div>
 
-        {/* 3-Column Editorial Achievement Grid */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {portfolioConfig.achievements.map((item, idx) => (
             <article
               key={item.index}
@@ -68,8 +70,6 @@ export default function Achievements() {
                   </span>
                   <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-muted">
                     <span>{item.scope}</span>
-                    <span className="text-white/25">·</span>
-                    <span>{item.year}</span>
                   </div>
                 </div>
 
@@ -89,12 +89,52 @@ export default function Achievements() {
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px] tracking-[0.18em] text-white/50">
-                <span>VERIFIED RECORD</span>
-                <span className="h-2 w-2 bg-lime" />
-              </div>
+              {item.link && (
+                <a
+                  href={item.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 self-start font-mono text-xs text-lime hover:underline"
+                >
+                  {item.link.label}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
             </article>
           ))}
+        </div>
+
+        <div id="certificates" className="mt-20 scroll-mt-24">
+          <h3 className="mb-7 font-display text-[clamp(1.25rem,6.2vw,2.4rem)] font-extrabold tracking-tight">
+            CERTIFICATES.
+          </h3>
+          <ul className="divide-y divide-white/15 border-y border-white/15">
+            {portfolioConfig.certificates.map(({ title, issuer, date, url }) => (
+              <li key={url}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 py-5 transition-colors hover:bg-white/5 sm:gap-7 sm:px-4"
+                >
+                  <img
+                    src={url.replace(/\.pdf$/, '.jpg')}
+                    alt=""
+                    loading="lazy"
+                    className="h-14 w-16 shrink-0 object-contain sm:h-20 sm:w-28"
+                  />
+                  <div className="flex flex-1 flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-8">
+                    <div>
+                      <div className="font-display text-base font-bold leading-snug group-hover:text-lime sm:text-xl">{title}</div>
+                      <div className="mt-1 text-sm text-white/70">{issuer}</div>
+                    </div>
+                    <span className="shrink-0 font-mono text-xs text-muted">{date}</span>
+                  </div>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-lime transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

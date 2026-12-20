@@ -12,7 +12,7 @@ All personal details, academic credentials, internships, club roles, projects, r
 - **GSAP + SplitType + Lenis**: Character-by-character reveals, clip-path visual reveals, vertical animated timeline spine, magnetic interactive buttons, dual-track technology ticker, and Lenis scroll synced to `ScrollTrigger`.
 - **Custom Cursor & Accessibility**: Fine-pointer desktop dual-element cursor (`VIEW`, `EXPLORE`, `DRAG`), automatically disabled on touch screens and when `prefers-reduced-motion: reduce` is active.
 - **Centralized Content Config**: Update all profile metadata, `profileImage`, project screenshots, GitHub/demo links, skills, and achievements in `src/config/portfolioConfig.js`.
-- **Contact & Resume Flow**: Direct PDF resume download (`/Jay_Suriya_R_Resume.pdf`) and validated contact form supporting EmailJS environment variables with a transparent `mailto:` fallback.
+- **Contact & Resume Flow**: Three pairs of PDF resumes and CVs in `#resumes` for AI/ML, data science and full-stack development. The original `/Jay_Suriya_R_Resume.pdf` URL serves the AI/ML resume. The site has a validated contact form supporting EmailJS environment variables with a transparent `mailto:` fallback.
 
 ## Tech Stack
 
@@ -45,6 +45,7 @@ All personal details, academic credentials, internships, club roles, projects, r
 ### Content & Profile Photo
 Edit [`src/config/portfolioConfig.js`](src/config/portfolioConfig.js):
 - To display a personal portrait in the **About** section, place your image inside `public/profile.jpg` and set `personal.profileImage: '/profile.jpg'`.
+- The `documents` and `certificates` lists point to local files. Store certificate previews as JPGs alongside the matching PDFs under `public/certificates/`.
 - All project descriptions, verified screenshots (`public/projects/`), GitHub URLs, live demo links, skills, and timeline entries live in the same config file.
 
 ### Optional EmailJS Integration

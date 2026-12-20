@@ -62,12 +62,12 @@ export default function Experience() {
             <p className="mb-3 font-mono text-xs tracking-[0.22em] text-lime">
               05 // WORK &amp; LEADERSHIP
             </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
+            <h2 className="font-display text-[clamp(1.45rem,7.3vw,2.2rem)] sm:text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
               EXPERIENCE.
             </h2>
           </div>
           <p className="max-w-md font-mono text-xs leading-relaxed tracking-wider text-muted">
-            DATA ANALYTICS INTERNSHIP AND TECHNICAL CLUB LEADERSHIP.
+            FREELANCE AI EVALUATION, DATA ANALYTICS AND TECHNICAL CLUB LEADERSHIP.
           </p>
         </div>
 

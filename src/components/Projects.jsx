@@ -1,22 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Github, Layers } from 'lucide-react';
+import { ArrowUpRight, Layers } from 'lucide-react';
 import { gsap, ScrollTrigger, isReducedMotion } from '../utils/animations';
 import { portfolioConfig } from '../config/portfolioConfig';
+import RepoLink from './RepoLink';
 import ProjectVisual from './ProjectVisual';
 import ProjectModal from './ProjectModal';
 import MagneticButton from './MagneticButton';
 
+const filters = [
+  { key: 'featured', label: 'Featured', projects: portfolioConfig.projects.slice(0, 4) },
+  ...[
+    { key: 'ai', label: 'AI / ML' },
+    { key: 'data', label: 'Data Science' },
+    { key: 'fullstack', label: 'Full-Stack' },
+  ].map(({ key, label }) => ({
+    key, label, projects: portfolioConfig.projects.filter((project) => project.groups.includes(key)),
+  })),
+  { key: 'all', label: 'All', projects: portfolioConfig.projects },
+];
+
 export default function Projects() {
   const sectionRef = useRef(null);
   const cardRefs = useRef([]);
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState(filters[0]);
   const [selectedProject, setSelectedProject] = useState(null);
-
   const hasFilteredRef = useRef(false);
-
-  const visibleProjects = portfolioConfig.projects.filter(
-    (p) => filter === 'all' || p.filterGroup === filter
-  );
 
   useEffect(() => {
     if (isReducedMotion()) return;
@@ -80,31 +88,28 @@ export default function Projects() {
             <p className="mb-3 font-mono text-xs tracking-[0.22em] text-lime">
               04 // SELECTED ENGINEERING WORK
             </p>
-            <h2 className="font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
-              FEATURED SYSTEMS.
+            <h2 className="font-display text-[clamp(1.65rem,7vw,4.5rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
+              PROJECTS.
             </h2>
           </div>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
-            {[
-              { key: 'all', label: `ALL (${portfolioConfig.projects.length})` },
-              { key: 'ai-cv', label: 'AI & COMPUTER VISION (4)' },
-              { key: 'fullstack', label: 'FULL-STACK & SYSTEMS (2)' },
-            ].map((tab) => (
+            {filters.map((tab) => (
               <button
                 key={tab.key}
+                aria-pressed={filter === tab}
                 type="button"
                 onClick={() => {
                   hasFilteredRef.current = true;
-                  setFilter(tab.key);
+                  setFilter(tab);
                 }}
-                className={`border px-4 py-2 font-mono text-xs tracking-[0.14em] transition-colors ${
-                  filter === tab.key
+                className={`border px-3 py-2.5 font-mono text-[11px] tracking-widest sm:px-4 sm:text-xs sm:tracking-[0.14em] transition-colors ${
+                  filter === tab
                     ? 'border-lime bg-lime text-[#121110] font-semibold'
                     : 'border-white/15 bg-transparent text-white/75 hover:border-lime hover:text-lime'
                 }`}
               >
-                {tab.label}
+                {tab.label.toUpperCase()} ({tab.projects.length})
               </button>
             ))}
           </div>
@@ -112,7 +117,7 @@ export default function Projects() {
 
         {/* Alternating Asymmetric Project Showcases */}
         <div className="space-y-20 md:space-y-28">
-          {visibleProjects.map((project, idx) => {
+          {filter.projects.map((project, idx) => {
             const isReversed = idx % 2 === 1;
 
             return (
@@ -125,6 +130,7 @@ export default function Projects() {
                 <div
                   onClick={() => setSelectedProject(project)}
                   role="button"
+                  aria-label={`View ${project.title} case study`}
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -133,7 +139,7 @@ export default function Projects() {
                     }
                   }}
                   data-cursor="VIEW"
-                  className={`project-visual-frame relative aspect-[16/10] w-full cursor-pointer overflow-hidden border border-white/15 bg-[#1C1917] transition-colors duration-300 group-hover:border-lime/50 lg:col-span-7 ${
+                  className={`project-visual-frame relative ${project.image ? 'aspect-[16/10]' : 'min-h-[285px] sm:min-h-[390px]'} w-full cursor-pointer overflow-hidden border border-white/15 bg-[#1C1917] transition-colors duration-300 group-hover:border-lime/50 lg:col-span-7 ${
                     isReversed ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
@@ -146,14 +152,14 @@ export default function Projects() {
                     isReversed ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
-                  <div className="flex items-center justify-between font-mono text-xs tracking-[0.18em] text-muted">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.14em] text-muted">
                     <span className="text-lime">
                       {project.number} // {project.category.toUpperCase()}
                     </span>
                     <span>{project.status.toUpperCase()}</span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-white transition-colors group-hover:text-lime sm:text-4xl">
+                  <h3 className="mt-4 font-display text-[clamp(1.05rem,5vw,2.25rem)] font-extrabold leading-tight tracking-tight text-white transition-colors group-hover:text-lime lg:text-[clamp(1.375rem,2.18vw,2rem)]">
                     {project.title}
                   </h3>
 
@@ -162,7 +168,7 @@ export default function Projects() {
                   </p>
 
                   {/* Key Metrics */}
-                  <div className="mt-6 grid grid-cols-3 gap-3 border-y border-white/10 py-4">
+                  <div className="mt-6 grid grid-cols-3 gap-3 [overflow-wrap:anywhere] border-y border-white/10 py-4">
                     {project.metrics.map((metric) => (
                       <div key={metric.label}>
                         <div className="font-mono text-[10px] tracking-[0.14em] text-muted">
@@ -200,17 +206,7 @@ export default function Projects() {
                       CASE STUDY
                     </MagneticButton>
 
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 font-mono text-xs tracking-[0.14em] text-white transition-colors hover:border-lime hover:text-lime"
-                      >
-                        <Github className="h-3.5 w-3.5" />
-                        GITHUB
-                      </a>
-                    )}
+                    <RepoLink url={project.repoUrl} />
 
                     {project.demoUrl && (
                       <a
@@ -229,6 +225,18 @@ export default function Projects() {
             );
           })}
         </div>
+        {filter.key === 'featured' && (
+          <button
+            type="button"
+            className="mt-14 flex w-full items-center justify-center gap-3 border border-white/20 py-4 font-mono text-xs tracking-widest text-lime transition-colors hover:border-lime"
+            onClick={() => {
+              hasFilteredRef.current = true;
+              setFilter(filters.find((tab) => tab.key === 'all'));
+            }}
+          >
+            SHOW ALL {portfolioConfig.projects.length} PROJECTS
+          </button>
+        )}
       </div>
 
       <ProjectModal

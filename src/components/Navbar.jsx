@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowDownRight } from 'lucide-react';
 import { gsap, isReducedMotion } from '../utils/animations';
 import { portfolioConfig } from '../config/portfolioConfig';
 import { useLenis } from '../hooks/useLenis';
@@ -105,7 +105,7 @@ export default function Navbar() {
             </span>
           </a>
 
-          <ul className="hidden items-center gap-5 xl:gap-7 lg:flex">
+          <ul className="hidden items-center gap-5 xl:gap-7 xl:flex">
             {portfolioConfig.navigation.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -131,13 +131,12 @@ export default function Navbar() {
 
           <div className="flex items-center gap-4">
             <a
-              href={portfolioConfig.personal.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#resumes"
+              onClick={(e) => handleNavClick(e, '#resumes')}
               className="hidden items-center gap-1.5 border border-white/15 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.16em] text-white transition-colors duration-200 hover:border-lime hover:text-lime sm:inline-flex"
             >
-              RESUME
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              RESUMES
+              <ArrowDownRight className="h-3.5 w-3.5" />
             </a>
 
             <button
@@ -145,7 +144,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-white transition-colors hover:border-lime hover:text-lime lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-white transition-colors hover:border-lime hover:text-lime xl:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -157,7 +156,8 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           ref={drawerRef}
-          className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#121110] px-6 pb-8 pt-24 lg:hidden"
+          data-lenis-prevent
+          className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#121110] px-6 pb-8 pt-24 xl:hidden"
         >
           <ul className="flex flex-col gap-1">
             {portfolioConfig.navigation.map((item, idx) => (
@@ -179,13 +179,12 @@ export default function Navbar() {
 
           <div className="flex flex-col gap-4">
             <a
-              href={portfolioConfig.personal.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#resumes"
+              onClick={(e) => handleNavClick(e, '#resumes')}
               className="inline-flex items-center justify-between border border-lime/40 bg-lime/10 px-4 py-3 font-mono text-xs tracking-[0.2em] text-lime"
             >
-              DOWNLOAD RESUME (PDF)
-              <ArrowUpRight className="h-4 w-4" />
+              RESUMES &amp; CVS
+              <ArrowDownRight className="h-4 w-4" />
             </a>
             <div className="flex items-center justify-between font-mono text-xs text-muted">
               <span>{portfolioConfig.personal.email}</span>
